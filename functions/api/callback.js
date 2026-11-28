@@ -1,19 +1,22 @@
 function renderBody(status, content) {
-  const html = `
+  return `<!DOCTYPE html>
+<html>
+  <body>
     <script>
-      const receiveMessage = (message) => {
-        window.opener.postMessage(
-          'authorization:github:${status}:${JSON.stringify(content)}',
-          message.origin
-        );
-        window.removeEventListener("message", receiveMessage, false);
-      };
-      window.addEventListener("message", receiveMessage, false);
-      window.opener.postMessage("authorizing:github", "*");
+      (function () {
+        function receiveMessage(e) {
+          window.opener.postMessage(
+            'authorization:github:${status}:${JSON.stringify(content)}',
+            e.origin
+          );
+          window.removeEventListener('message', receiveMessage, false);
+        }
+        window.addEventListener('message', receiveMessage, false);
+        window.opener.postMessage('authorizing:github', '*');
+      })();
     </script>
-  `;
-  const blob = new Blob([html]);
-  return blob;
+  </body>
+</html>`;
 }
 
 export async function onRequest(context) {
@@ -30,31 +33,32 @@ export async function onRequest(context) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Accept': 'application/json',
+        Accept: 'application/json',
+        'User-Agent': 'cauveran-cms',
       },
       body: JSON.stringify({
         client_id: env.GITHUB_CLIENT_ID,
         client_secret: env.GITHUB_CLIENT_SECRET,
         code: code,
-        // This must also match the callback path
         redirect_uri: url.origin + '/api/callback',
       }),
     });
 
     const data = await response.json();
 
-    if (data.error) {
-      return new Response(renderBody('error', data), {
-        headers: { 'Content-Type': 'text/html' },
-        status: 401,
-      });
+    if (data.error || !data.access_token) {
+      return new Response(
+        renderBody('error', { message: data.error_description || data.error || 'No access token returned' }),
+        { headers: { 'Content-Type': 'text/html' }, status: 401 }
+      );
     }
 
-    return new Response(renderBody('success', data), {
-      headers: { 'Content-Type': 'text/html' },
-    });
+    // Decap CMS expects { token, provider } -- NOT GitHub's raw access_token field.
+    return new Response(
+      renderBody('success', { token: data.access_token, provider: 'github' }),
+      { headers: { 'Content-Type': 'text/html' } }
+    );
   } catch (error) {
-    console.error(error);
     return new Response(error.message, { status: 500 });
   }
 }
