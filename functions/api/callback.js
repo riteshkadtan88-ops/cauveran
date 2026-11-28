@@ -1,7 +1,7 @@
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   const code = url.searchParams.get('code');
-
+  
   if (!code) {
     return new Response('No code provided', { status: 400 });
   }
@@ -16,7 +16,8 @@ export async function onRequest(context) {
       client_id: context.env.GITHUB_CLIENT_ID,
       client_secret: context.env.GITHUB_CLIENT_SECRET,
       code: code,
-      redirect_uri: `https://${context.env.CF_PAGES_URL}/api/callback`,
+      // This must also match the exact homepage URL
+      redirect_uri: 'https://cauveran.pages.dev',
     }),
   });
 
@@ -27,6 +28,7 @@ export async function onRequest(context) {
     return new Response('Authentication failed', { status: 401 });
   }
 
+  // ... rest of the success HTML response
   const script = `
     <!DOCTYPE html>
     <html>
@@ -47,7 +49,7 @@ export async function onRequest(context) {
       </body>
     </html>
   `;
-
+  
   return new Response(script, {
     headers: { 'Content-Type': 'text/html' },
   });
