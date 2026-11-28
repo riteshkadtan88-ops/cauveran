@@ -8,23 +8,25 @@ import { featuredProducts, products } from '../data/products';
 import { site } from '../data/site';
 
 const GRID = [
-  'md:col-span-7',
-  'md:col-span-5 md:mt-24',
-  'md:col-span-5 md:col-start-1',
-  'md:col-span-7 md:col-start-6 md:mt-16',
-  'md:col-span-6 md:col-start-1 md:mt-8',
-  'md:col-span-6 md:col-start-7 md:mt-24',
+  'md:col-span-4',
+  'md:col-span-4 md:mt-16',
+  'md:col-span-4 md:mt-32',
+  'md:col-span-4',
+  'md:col-span-4 md:mt-16',
+  'md:col-span-4 md:mt-32',
 ];
 
 function ProductCard({ item, index }) {
   return (
     <Link to={'/collections#' + item.id} className="group block">
-      <div className={'relative overflow-hidden bg-sand ' + item.aspect}>
+      <div className="relative aspect-[4/5] overflow-hidden bg-paper">
         <SmartImage
           src={item.image}
           alt={item.alt}
-          className="h-full w-full"
-          imgClassName="transition-transform duration-[1400ms] ease-lux group-hover:scale-[1.06]"
+          fit="contain"
+          sizes="(max-width: 768px) 100vw, 45vw"
+          className="h-full w-full !bg-paper"
+          imgClassName="transition-transform duration-[1400ms] ease-lux group-hover:scale-[1.04]"
         />
         <div
           aria-hidden="true"

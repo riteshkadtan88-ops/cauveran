@@ -48,12 +48,13 @@ export default function Collections() {
                 <div className="grid items-center gap-10 md:grid-cols-12 md:gap-16">
                   <div className={'md:col-span-7 ' + (reversed ? 'md:col-start-6 md:order-2' : '')}>
                     <Reveal>
-                      <div className="group relative overflow-hidden bg-sand">
+                      <div className="group w-full">
                         <SmartImage
                           src={item.image}
                           alt={item.alt}
-                          className="aspect-[16/11] w-full"
-                          imgClassName="transition-transform duration-[1400ms] ease-lux group-hover:scale-[1.05]"
+                          fit="natural"
+                          sizes="(max-width: 768px) 100vw, 55vw"
+                          className="w-full"
                         />
                       </div>
                     </Reveal>
