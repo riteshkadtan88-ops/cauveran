@@ -1,0 +1,35 @@
+backend:
+  name: github
+  repo: riteshkadtan88-ops/cauveran
+  branch: main
+  base_url: https://cauveran.pages.dev
+  auth_endpoint: api/auth
+
+media_folder: "public/images"
+public_folder: "/images"
+
+collections:
+  - name: "products"
+    label: "Products"
+    folder: "content/collections"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - {label: "Order", name: "order", widget: "number", default: 99}
+      - {label: "ID (lowercase, hyphens)", name: "id", widget: "string"}
+      - {label: "Title", name: "title", widget: "string"}
+      - {label: "Blurb (short description)", name: "blurb", widget: "string"}
+      - {label: "Full Description", name: "description", widget: "text"}
+      - {label: "Product Image", name: "image", widget: "image"}
+      - {label: "Alt Text (for accessibility)", name: "alt", widget: "string"}
+
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - label: "Contact Info"
+        name: "site"
+        file: "content/site.json"
+        fields:
+          - {label: "Email", name: "email", widget: "string"}
+          - {label: "Phone", name: "phone", widget: "string"}
+          - {label: "Location", name: "location", widget: "string"}
