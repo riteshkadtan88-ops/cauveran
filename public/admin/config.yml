@@ -3,7 +3,7 @@ backend:
   repo: riteshkadtan88-ops/cauveran
   branch: main
   base_url: https://cauveran.pages.dev
-  auth_endpoint: api/auth
+  auth_endpoint: /api/auth
 
 media_folder: "public/images"
 public_folder: "/images"
