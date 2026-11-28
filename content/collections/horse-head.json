@@ -1,9 +1,10 @@
 {
   "order": 2,
   "id": "horse-head",
-  "title": "Handcrafted Brass Horse Head",
-  "blurb": "A striking sculptural piece with intricate jewellery detailing.",
-  "description": "This majestic brass horse head statue is adorned with traditional Indian bridle and neck jewellery. A bold statement piece for premium interiors.",
+  "sku": "CV-BRS-002",
+  "title": "Brass Horse Head Showpiece",
+  "blurb": "A bold bust with finely cast bridle and bell detailing.",
+  "description": "A solid brass horse head finished in antique tone, detailed with an engraved bridle and tiered rows of cast bells across the neck. Roughly 11 inches tall. A strong focal piece for interiors, retail display and corporate gifting.",
   "image": "/images/horse-head.jpg",
-  "alt": "Handcrafted brass horse head statue with jewellery"
+  "alt": "Antique brass horse head showpiece with bridle and bell detailing"
 }

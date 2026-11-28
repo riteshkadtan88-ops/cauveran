@@ -1,9 +1,10 @@
 {
   "order": 7,
   "id": "running-horse",
-  "title": "Running Brass Horse",
-  "blurb": "Dynamic form and movement captured in solid brass.",
-  "description": "A sleek and dynamic sculpture of a galloping horse. The polished brass finish highlights the musculature and flow of the piece.",
+  "sku": "CV-BRS-007",
+  "title": "Brass Running Horse",
+  "blurb": "A spirited standing horse with raised foreleg and flowing mane.",
+  "description": "A brass horse captured mid-stride with one foreleg raised, the mane and tail finished in a darker tone against the polished body. Clean lines make it suited to contemporary interiors as well as traditional settings.",
   "image": "/images/running-horse.jpg",
-  "alt": "Polished brass statue of a running horse"
+  "alt": "Polished brass horse sculpture with raised foreleg and flowing mane"
 }

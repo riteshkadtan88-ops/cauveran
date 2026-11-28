@@ -1,9 +1,10 @@
 {
-  "order": 11,
+  "order": 12,
   "id": "bullock-cart",
-  "title": "Antique Bullock Cart",
-  "blurb": "A classic Indian village scene, captured in brass.",
-  "description": "This detailed antique-finish brass sculpture depicts a traditional bullock cart with two bulls and a driver. A charming piece of heritage decor.",
+  "sku": "CV-BRS-026",
+  "title": "Antique Brass Bullock Cart",
+  "blurb": "A village scene in miniature, with two bulls and a driver.",
+  "description": "A detailed antique-finish brass bullock cart with a pair of caparisoned bulls, a seated driver and a latticed canopy over spoked wheels. Reins and harness are worked separately. A heritage piece that reads well in retail and corporate gifting.",
   "image": "/images/bullock-cart.jpg",
-  "alt": "Antique brass statue of a bullock cart with driver"
+  "alt": "Antique brass bullock cart with two bulls, driver and latticed canopy"
 }

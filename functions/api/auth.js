@@ -1,27 +1,23 @@
 export async function onRequest(context) {
   const { request, env } = context;
-  const client_id = env.GITHUB_CLIENT_ID;
 
-  if (!client_id) {
+  if (!env.GITHUB_CLIENT_ID) {
     return new Response('GITHUB_CLIENT_ID is not set', { status: 500 });
   }
 
   try {
-    const url = new URL(request.url);
-    const redirectUrl = new URL('https://github.com/login/oauth/authorize');
+    // Using the request origin works on production, preview and custom domains.
+    const origin = new URL(request.url).origin;
 
-    redirectUrl.searchParams.set('client_id', client_id);
-    redirectUrl.searchParams.set('redirect_uri', url.origin + '/api/callback');
+    const redirectUrl = new URL('https://github.com/login/oauth/authorize');
+    redirectUrl.searchParams.set('client_id', env.GITHUB_CLIENT_ID);
+    redirectUrl.searchParams.set('redirect_uri', origin + '/api/callback');
     redirectUrl.searchParams.set('scope', 'repo,user');
     redirectUrl.searchParams.set('state', crypto.randomUUID());
 
-    // 302 = temporary. Never use 301 here, browsers cache it forever.
     return new Response(null, {
       status: 302,
-      headers: {
-        Location: redirectUrl.href,
-        'Cache-Control': 'no-store',
-      },
+      headers: { Location: redirectUrl.href, 'Cache-Control': 'no-store' },
     });
   } catch (error) {
     return new Response(error.message, { status: 500 });

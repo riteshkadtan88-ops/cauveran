@@ -1,9 +1,10 @@
 {
-  "order": 10,
+  "order": 11,
   "id": "cow-calf",
-  "title": "Kamadhenu Cow & Calf",
-  "blurb": "A highly polished brass sculpture of the sacred cow.",
-  "description": "Kamadhenu, the divine cow, is a symbol of abundance and motherhood. This solid brass piece features a cow with her calf, highly polished to a mirror finish.",
+  "sku": "CV-BRS-025",
+  "title": "Brass Kamadhenu Cow and Calf",
+  "blurb": "The sacred cow with her calf, in mirror-polished brass.",
+  "description": "Kamadhenu, the divine cow of abundance, shown with her calf on an oval engraved base. Cast in solid brass and finished to a mirror polish, with the form kept smooth and uninterrupted. A traditional piece for gifting and devotional decor.",
   "image": "/images/cow-calf.jpg",
-  "alt": "Polished brass statue of a cow and calf"
+  "alt": "Mirror polished brass sculpture of Kamadhenu cow with her calf"
 }

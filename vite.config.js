@@ -7,4 +7,10 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: false,
   },
+  server: {
+    fs: {
+      // Allow importing JSON from /content, which sits outside /src
+      allow: ['..'],
+    },
+  },
 });

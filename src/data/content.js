@@ -1,3 +1,6 @@
+// Static editorial content. Products live in /content/collections (CMS-managed)
+// and site details live in /content/site.json.
+
 const img = (id, w = 1400) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
 
@@ -11,15 +14,6 @@ export const images = {
   tabletop: img('1495474472287-4d71bcdd2085', 1200),
   detail: img('1600607687939-ce8a6c25118c', 1200),
 };
-
-export const collections = [
-  { id: 'brass-home-decor', title: 'Brass Home Decor', blurb: 'Sculptural vessels, bowls and objects that bring warmth and quiet character to interiors.', description: 'A considered range of decorative brass and metal forms developed for interiors, retail and hospitality. Finishes, proportions and detailing can be adapted to suit your market.', image: img('1600585154340-be6161a56a0c', 1400), aspect: 'aspect-[4/3]', alt: 'Handcrafted brass decorative vessels styled in a warm contemporary interior' },
-  { id: 'brass-tableware', title: 'Brass Tableware', blurb: 'Serving pieces and dining accessories crafted for considered, everyday rituals.', description: 'Tabletop metalware including serveware, trays, bowls and dining accessories. Developed with attention to weight, balance and food-safe finishing requirements.', image: img('1495474472287-4d71bcdd2085', 1200), aspect: 'aspect-[3/4]', alt: 'Brass tableware and serving pieces arranged on a linen table setting' },
-  { id: 'decorative-metalware', title: 'Decorative Metalware', blurb: 'Accent objects and statement pieces developed with traditional metalworking techniques.', description: 'Statement objects that draw on Indian metalworking traditions - hammering, engraving, casting and patination - refined for contemporary international assortments.', image: img('1524758631624-e2822e304c36', 1200), aspect: 'aspect-[3/4]', alt: 'Sculptural metalware objects with hand-finished detailing' },
-  { id: 'lighting-accessories', title: 'Lighting & Accessories', blurb: 'Ambient lighting and small accessories that balance form, finish and function.', description: 'Decorative lighting and small accessories in brass and mixed metals, developed with attention to finish consistency and market-specific electrical requirements.', image: img('1618221195710-dd6b41faaea6', 1400), aspect: 'aspect-[4/3]', alt: 'Brass lighting fixture in a softly lit minimal interior' },
-  { id: 'custom-metal-products', title: 'Custom Metal Products', blurb: 'Bespoke development for buyers with specific design, finish and dimension requirements.', description: 'For buyers with a defined design direction, we coordinate development from reference and sketch through sampling, finish trials and production approvals.', image: img('1565193566173-7a0ee3dbe261', 1200), aspect: 'aspect-[4/5]', alt: 'Metal components being developed in a metalwork workshop' },
-  { id: 'handcrafted-giftware', title: 'Handcrafted Giftware', blurb: 'Curated, gift-ready metalware developed for retail and corporate programmes.', description: 'Gift-oriented metalware developed for retail collections, corporate programmes and seasonal assortments, with packaging coordination available on request.', image: img('1493809842364-78817add7ffb', 1200), aspect: 'aspect-[4/5]', alt: 'Gift-ready handcrafted brass objects presented on a neutral surface' },
-];
 
 export const capabilities = [
   { id: 'product-sourcing', title: 'Product Sourcing', short: 'We identify metalware products that align with your assortment, price architecture and design direction.', long: 'We begin with your brief - category, price architecture, finish expectations and target market. From there we identify products and craft clusters in India that align with your requirement, and present options with clear detail on material, finish and construction.' },
@@ -55,8 +49,5 @@ export const navLinks = [
   { to: '/contact', label: 'Contact' },
 ];
 
-export const site = {
-  email: 'hello@cauveran.com',
-  phone: '+91 00000 00000',
-  location: 'India',
-};
+// Kept for backwards compatibility with older imports.
+export { site } from './site';
