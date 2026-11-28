@@ -9,7 +9,7 @@ export async function onRequest(context) {
     redirectUrl.searchParams.set('client_id', client_id);
     // This is the crucial fix: point to the specific /api/callback path
     redirectUrl.searchParams.set('redirect_uri', url.origin + '/api/callback');
-    redirectUrl.searchParams.set('scope', 'repo user');
+    redirectUrl.searchParams.set('scope', 'repo');
     redirectUrl.searchParams.set('state', crypto.randomUUID());
 
     return Response.redirect(redirectUrl.href, 301);

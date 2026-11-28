@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: riteshkadtan88-ops/cauveran
+  repo: riteshkadtan88-ops/cauveran  # Must be exactly this
   branch: main
   base_url: https://cauveran.pages.dev
   auth_endpoint: /api/auth
